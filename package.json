@@ -16,12 +16,12 @@
   },
   "devDependencies": {
     "@nst/config": "workspace:*",
-    "@types/sinon": "^22.0.0",
+    "@types/sinon": "^22.0.2",
     "husky": "9.1.7",
-    "prettier": "3.9.6",
+    "prettier": "3.10.3",
     "sinon": "^22.1.0",
-    "turbo": "2.10.11",
-    "vite": "8.3.5"
+    "turbo": "2.11.17",
+    "vite": "8.4.4"
   },
   "packageManager": "pnpm@9.0.0",
   "pnpm": {
@@ -41,7 +41,7 @@
       "decode-uri-component": ">=0.5.1",
       "compression": ">=1.8.2",
       "source-map-js": ">=1.2.2",
-      "vite": "8.3.5",
+      "vite": "8.4.4",
       "@nst/worker>zod": "4.6.7",
       "body-parser@1": "1.20.9",
       "body-parser@2": "2.4.0",
@@ -65,11 +65,11 @@
     "packages/*"
   ],
   "dependencies": {
-    "@prisma/client": "5.22.0",
-    "@testing-library/jest-dom": "^7.0.1",
-    "@testing-library/react": "^16.3.2",
-    "jsdom": "^30.0.1",
-    "prisma": "5.22.0",
-    "vitest": "^4.1.11"
+    "@prisma/client": "7.10.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "jsdom": "^31.3.0",
+    "prisma": "7.10.1",
+    "vitest": "^5.1.2"
   }
 }
