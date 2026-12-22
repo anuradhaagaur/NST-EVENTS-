@@ -488,6 +488,63 @@ a:focus-visible {
   box-shadow: 5px 5px 0 0 var(--nst-gold);
 }
 
+/* Unclipped hard pixel drop shadows (safe to use on elements wrapping clip-path) */
+.pixel-drop-sm {
+  filter: drop-shadow(3px 3px 0 #061431);
+  transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pixel-drop-md {
+  filter: drop-shadow(5px 5px 0 #061431);
+  transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pixel-drop-md:hover,
+.group:hover > .pixel-drop-hover {
+  transform: translate(-2px, -2px);
+  filter: drop-shadow(7px 7px 0 #061431);
+}
+
+.pixel-drop-md:active {
+  transform: translate(1px, 1px);
+  filter: drop-shadow(2px 2px 0 #061431);
+}
+
+.pixel-drop-gold {
+  filter: drop-shadow(6px 6px 0 #d9a520);
+}
+
+.pixel-drop-paper {
+  filter: drop-shadow(5px 5px 0 #cbbf9f);
+  transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pixel-drop-paper:hover {
+  transform: translate(-2px, -2px);
+  filter: drop-shadow(7px 7px 0 #0b1f4b);
+}
+
+.pixel-drop-mint {
+  filter: drop-shadow(5px 5px 0 #a8e27c);
+}
+
+.nst-nav-active {
+  color: #a8e27c !important;
+}
+
+.nst-nav-active::after {
+  transform: scaleX(1) !important;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Animated Underline Nav Links */
 .nst-underline-draw {
   position: relative;

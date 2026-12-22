@@ -103,7 +103,7 @@ export const refreshToken = async (): Promise<RefreshResult> => {
         if (authStore.isLoggingOut || err?.name === 'AbortError') {
           return { status: 'SESSION_DEAD' as const };
         }
-        if (process.env.NODE_ENV === 'development') {
+        if (process.env.NODE_ENV === 'development' || process.env.NEXT_PUBLIC_DEMO_MODE === 'true') {
           const devToken = 'mock-dev-token.' + (typeof btoa === 'function' ? btoa(JSON.stringify({ sub: 'dev-student-1', email: 'student@adypu.edu.in', global_role: 'STUDENT' })) : '') + '.sig';
           if (typeof document !== 'undefined') {
             document.cookie = 'user_role=STUDENT; path=/; max-age=2592000; SameSite=Lax';
@@ -184,32 +184,55 @@ function getDevMockResponse(endpoint: string): any {
     };
   }
   if (endpoint.startsWith('/v1/events') || endpoint.startsWith('/events')) {
+    const start1 = new Date(Date.now() + 86400000).toISOString();
+    const end1 = new Date(Date.now() + 172800000).toISOString();
+    const start2 = new Date(Date.now() + 259200000).toISOString();
+    const end2 = new Date(Date.now() + 270000000).toISOString();
     return {
       data: [
         {
           id: 'event-hacknst',
           slug: 'hacknst-2026',
-          title: 'HACKNST 2026 // FLAGSHIP 36H HACKATHON',
+          title: 'HackNST 36H Hackathon',
           description: 'Annual campus hackathon featuring autonomous AI systems, distributed systems, and edge tracks.',
-          start_time: new Date(Date.now() + 86400000).toISOString(),
-          end_time: new Date(Date.now() + 172800000).toISOString(),
-          location_name: 'Auditorium A, ADYPU Campus',
+          startTime: start1,
+          endTime: end1,
+          start_time: start1,
+          end_time: end1,
+          locationName: 'Auditorium A · Block 1',
+          location_name: 'Auditorium A · Block 1',
+          eventType: 'HACKATHON',
           event_type: 'HACKATHON',
           metadata: { banner_url: '' },
         },
         {
           id: 'event-workshop',
-          slug: 'llm-rag-systems',
-          title: 'DEEP-DIVE: RAG & SYSTEM ARCHITECTURE',
+          slug: 'rag-systems-lab',
+          title: 'RAG & Agent Systems Lab',
           description: 'Hands-on technical sprint exploring vector embeddings, retrieval pipelines, and latency tuning.',
-          start_time: new Date(Date.now() + 259200000).toISOString(),
-          end_time: new Date(Date.now() + 270000000).toISOString(),
-          location_name: 'Computer Lab 3, NST Campus',
+          startTime: start2,
+          endTime: end2,
+          start_time: start2,
+          end_time: end2,
+          locationName: 'AI Lab 3 · Floor 2',
+          location_name: 'AI Lab 3 · Floor 2',
+          eventType: 'WORKSHOP',
           event_type: 'WORKSHOP',
           metadata: { banner_url: '' },
         },
       ],
       total: 2,
+    };
+  }
+  if (endpoint.startsWith('/v1/clubs') || endpoint.startsWith('/clubs')) {
+    return {
+      data: [
+        { id: 'nst-sdc', name: 'NST SDC', slug: 'nst-sdc', description: 'Student Developer Community building campus platforms and hackathons.', memberCount: 412 },
+        { id: 'ai-guild', name: 'AI / ML Guild', slug: 'ai-guild', description: 'Applied AI readings, RAG systems, and agent engineering.', memberCount: 286 },
+        { id: 'cp-collective', name: 'CP Collective', slug: 'cp-collective', description: 'Algorithms, ICPC prep cohorts, and timed contests.', memberCount: 334 },
+        { id: 'robotics-lab', name: 'Robotics & IoT', slug: 'robotics-lab', description: 'Autonomous rovers, firmware, and hardware hack nights.', memberCount: 168 },
+      ],
+      total: 4,
     };
   }
   if (endpoint.includes('/notifications/unread-count')) {
@@ -264,7 +287,7 @@ export const apiClient = async <T = any>(endpoint: string, options: RequestInit 
   try {
     response = await fetch(`${API_BASE_URL}${endpoint}`, fetchOptions);
   } catch (err: any) {
-    if (process.env.NODE_ENV === 'development') {
+    if (process.env.NODE_ENV === 'development' || process.env.NEXT_PUBLIC_DEMO_MODE === 'true') {
       const mock = getDevMockResponse(endpoint);
       if (mock !== undefined) {
         return mock as T;

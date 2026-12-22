@@ -39,7 +39,7 @@ function StudentLayoutContent({ children }: { children: React.ReactNode }) {
 
     // Skip the refresh call entirely when there is no session hint and go straight to /login
     if (!hasSessionHint) {
-      if (process.env.NODE_ENV === 'development') {
+      if (process.env.NODE_ENV === 'development' || process.env.NEXT_PUBLIC_DEMO_MODE === 'true') {
         const devToken = 'mock-dev-token.' + (typeof btoa === 'function' ? btoa(JSON.stringify({ sub: 'dev-student-1', email: 'student@adypu.edu.in', global_role: 'STUDENT' })) : '') + '.sig';
         store.setAccessToken(devToken);
         if (typeof document !== 'undefined') {

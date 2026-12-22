@@ -70,7 +70,7 @@ export function proxy(request: NextRequest) {
   const isStudentRoute = pathname === '/student' || pathname.startsWith('/student/');
   if (isStudentRoute) {
     if (!userRole) {
-      if (process.env.NODE_ENV === 'development') {
+      if (process.env.NODE_ENV === 'development' || process.env.NEXT_PUBLIC_DEMO_MODE === 'true') {
         const response = NextResponse.next();
         response.cookies.set('user_role', 'STUDENT', { path: '/', maxAge: 2592000, sameSite: 'lax' });
         return response;

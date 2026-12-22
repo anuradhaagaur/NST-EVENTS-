@@ -179,16 +179,17 @@ export default function StudentHomePage() {
           {/* Stat Strip */}
           <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4">
             {stats.map(({ label, value, accent, icon: Icon }) => (
-              <div
-                key={label}
-                className="bg-[#061431]/85 border-2 border-[#2b4c8a] p-5 pixel-cut-sm backdrop-blur-sm"
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <span className="font-pixel-hud text-[9px] text-[#a7b6d6]">{label}</span>
-                  <Icon className="w-4 h-4" style={{ color: accent }} />
-                </div>
-                <div className="font-pixel-display text-4xl sm:text-5xl leading-none" style={{ color: accent }}>
-                  {value}
+              <div key={label} className="pixel-drop-sm">
+                <div className="p-[2px] bg-[#2b4c8a] pixel-cut-sm h-full">
+                  <div className="bg-[#061431]/90 p-5 pixel-cut-sm backdrop-blur-sm h-full">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="font-pixel-hud text-[9px] text-[#a7b6d6]">{label}</span>
+                      <Icon className="w-4 h-4" style={{ color: accent }} />
+                    </div>
+                    <div className="font-pixel-display text-4xl sm:text-5xl leading-none" style={{ color: accent }}>
+                      {value}
+                    </div>
+                  </div>
                 </div>
               </div>
             ))}
@@ -205,7 +206,9 @@ export default function StudentHomePage() {
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {/* Active / Next Event Pass Card */}
-            <div className="lg:col-span-7 bg-[#0b1f4b] text-[#f4f0e1] border-2 border-[#061431] p-6 sm:p-7 pixel-cut-diag pixel-shadow-static flex flex-col justify-between">
+            <div className="lg:col-span-7 pixel-drop-md">
+              <div className="p-[2px] bg-[#061431] pixel-cut-diag h-full">
+                <div className="bg-[#0b1f4b] text-[#f4f0e1] p-6 sm:p-7 pixel-cut-diag h-full flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span className="font-pixel-hud text-[10px] text-[#a8e27c] flex items-center gap-2">
@@ -261,6 +264,8 @@ export default function StudentHomePage() {
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
+                </div>
+              </div>
             </div>
 
             {/* Quick Navigation Dock */}
@@ -271,17 +276,20 @@ export default function StudentHomePage() {
                 { label: 'Directory', sub: 'Builders', href: '/students', icon: Trophy, color: '#1c61a1' },
                 { label: 'Main Site', sub: 'Overview', href: '/', icon: Sparkles, color: '#0b1f4b' },
               ].map(({ label, sub, href, icon: Icon, color }) => (
-                <Link
-                  key={label}
-                  href={href}
-                  className="bg-[#ebe5d0] hover:bg-[#e2dac0] border-2 border-[#cbbf9f] hover:border-[#0b1f4b] p-5 pixel-cut-sm flex flex-col justify-between transition-colors shadow-[3px_3px_0_0_#cbbf9f]"
-                >
-                  <Icon className="w-5 h-5" style={{ color }} />
-                  <div className="mt-4">
-                    <div className="font-pixel-display text-3xl leading-none text-[#0b1f4b]">{label}</div>
-                    <div className="font-pixel-hud text-[9px] text-[#4a5d80] mt-1">{sub}</div>
-                  </div>
-                </Link>
+                <div key={label} className="pixel-drop-paper">
+                  <Link
+                    href={href}
+                    className="block p-[2px] bg-[#cbbf9f] hover:bg-[#0b1f4b] pixel-cut-sm h-full transition-colors"
+                  >
+                    <div className="bg-[#ebe5d0] hover:bg-[#f4f0e1] p-5 pixel-cut-sm h-full flex flex-col justify-between transition-colors">
+                      <Icon className="w-5 h-5" style={{ color }} />
+                      <div className="mt-4">
+                        <div className="font-pixel-display text-3xl leading-none text-[#0b1f4b]">{label}</div>
+                        <div className="font-pixel-hud text-[9px] text-[#4a5d80] mt-1">{sub}</div>
+                      </div>
+                    </div>
+                  </Link>
+                </div>
               ))}
             </div>
           </div>
@@ -333,50 +341,53 @@ export default function StudentHomePage() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {posterEvents.map((ev, idx) => (
-                <button
-                  key={ev.id}
-                  type="button"
-                  onClick={() => router.push(`/student/events/${ev.id}`)}
-                  className="group text-left bg-[#112a60] hover:bg-[#163675] border-2 border-[#2b4c8a] hover:border-[#6ad5e7] p-6 pixel-cut-diag pixel-shadow flex flex-col justify-between cursor-pointer transition-colors"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <span className="font-pixel-hud text-[9px] px-2 py-1 bg-[#061431] text-[#6ad5e7]">
-                        {ev.dateLabel}
-                      </span>
-                      <span className="font-pixel-hud text-[9px] text-[#a8e27c]">
-                        +{ev.xp} XP
-                      </span>
-                    </div>
+                <div key={ev.id} className="pixel-drop-md h-full">
+                  <button
+                    type="button"
+                    onClick={() => router.push(`/student/events/${ev.id}`)}
+                    className="group text-left w-full h-full p-[2px] bg-[#2b4c8a] hover:bg-[#6ad5e7] pixel-cut-diag cursor-pointer transition-colors block"
+                  >
+                    <div className="bg-[#112a60] group-hover:bg-[#163675] p-6 pixel-cut-diag h-full flex flex-col justify-between transition-colors">
+                      <div>
+                        <div className="flex items-center justify-between gap-2 mb-4">
+                          <span className="font-pixel-hud text-[9px] px-2 py-1 bg-[#061431] text-[#6ad5e7]">
+                            {ev.dateLabel}
+                          </span>
+                          <span className="font-pixel-hud text-[9px] text-[#a8e27c]">
+                            +{ev.xp} XP
+                          </span>
+                        </div>
 
-                    <div
-                      className="mb-4 w-fit animate-nst-bob"
-                      style={{ '--dur': `${5.2 + (idx % 3) * 0.7}s`, '--delay': `-${idx * 0.5}s` } as React.CSSProperties}
-                    >
-                      <EventPixelEmblem kind={ev.category} />
-                    </div>
+                        <div
+                          className="mb-4 w-fit animate-nst-bob"
+                          style={{ '--dur': `${5.2 + (idx % 3) * 0.7}s`, '--delay': `-${idx * 0.5}s` } as React.CSSProperties}
+                        >
+                          <EventPixelEmblem kind={ev.category} />
+                        </div>
 
-                    <h3 className="font-pixel-display text-3xl leading-[0.95] text-[#f4f0e1] group-hover:text-[#a8e27c] transition-colors">
-                      {ev.title}
-                    </h3>
-                    <div className="font-pixel-hud text-[9px] text-[#6ad5e7] mt-2">
-                      {ev.club}
-                    </div>
-                    <p className="mt-3 text-xs sm:text-sm text-[#a7b6d6] leading-relaxed line-clamp-2">
-                      {ev.description}
-                    </p>
-                  </div>
+                        <h3 className="font-pixel-display text-3xl leading-[0.95] text-[#f4f0e1] group-hover:text-[#a8e27c] transition-colors">
+                          {ev.title}
+                        </h3>
+                        <div className="font-pixel-hud text-[9px] text-[#6ad5e7] mt-2">
+                          {ev.club}
+                        </div>
+                        <p className="mt-3 text-xs sm:text-sm text-[#a7b6d6] leading-relaxed line-clamp-2">
+                          {ev.description}
+                        </p>
+                      </div>
 
-                  <div className="mt-5 pt-4 border-t border-[#2b4c8a]/70 flex items-center justify-between font-pixel-hud text-[9px] text-[#a7b6d6]">
-                    <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-[#a8e27c]" />
-                      {ev.venue}
-                    </span>
-                    <span className="text-[#f4f0e1] group-hover:text-[#a8e27c] flex items-center gap-1">
-                      OPEN <ArrowRight className="w-3 h-3" />
-                    </span>
-                  </div>
-                </button>
+                      <div className="mt-5 pt-4 border-t border-[#2b4c8a]/70 flex items-center justify-between font-pixel-hud text-[9px] text-[#a7b6d6]">
+                        <span className="inline-flex items-center gap-1.5">
+                          <MapPin className="w-3.5 h-3.5 text-[#a8e27c]" />
+                          {ev.venue}
+                        </span>
+                        <span className="text-[#f4f0e1] group-hover:text-[#a8e27c] flex items-center gap-1">
+                          OPEN <ArrowRight className="w-3 h-3" />
+                        </span>
+                      </div>
+                    </div>
+                  </button>
+                </div>
               ))}
             </div>
           )}

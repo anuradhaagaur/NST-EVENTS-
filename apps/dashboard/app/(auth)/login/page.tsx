@@ -162,8 +162,23 @@ function LoginContent() {
           ? document.cookie.split('; ').find((row) => row.startsWith('user_role='))?.split('=')[1]
           : undefined);
 
+      const isStudent = userRole === 'STUDENT';
       const isAdmin = userRole && ['PLATFORM_ADMIN', 'FACULTY_ADMIN', 'FACULTY_MENTOR'].includes(userRole);
       if (returnTo) {
+        const isAdminRoute =
+          returnTo === '/dashboard' ||
+          returnTo.startsWith('/dashboard/') ||
+          returnTo === '/admin' ||
+          returnTo.startsWith('/admin/') ||
+          returnTo === '/events' ||
+          returnTo.startsWith('/events/') ||
+          returnTo === '/clubs' ||
+          returnTo.startsWith('/clubs/');
+        if (isStudent && isAdminRoute) {
+          if (typeof window !== 'undefined') window.sessionStorage.removeItem('return_to');
+          router.push('/student/home');
+          return;
+        }
         if (typeof window !== 'undefined') window.sessionStorage.removeItem('return_to');
         router.push(returnTo);
       } else {
@@ -241,9 +256,10 @@ function LoginContent() {
         </span>
       </div>
 
-      {/* Main Chamfered Auth Card */}
-      <div className="bg-[#061431] p-1.5 pixel-cut-diag-lg pixel-shadow-gold">
-        <div className="bg-[#112a60] border border-[#2b4c8a] p-6 sm:p-8 pixel-cut-diag-lg text-[#f4f0e1]">
+      {/* Main Chamfered Auth Card with unclipped hard gold shadow */}
+      <div className="pixel-drop-gold">
+        <div className="p-[3px] bg-[#6ad5e7] pixel-cut-diag-lg">
+          <div className="bg-[#112a60] p-6 sm:p-8 pixel-cut-diag-lg text-[#f4f0e1]">
           <div className="flex items-center gap-3 mb-5">
             <NstPixelLogo className="w-10 h-10" />
             <div>
@@ -338,20 +354,21 @@ function LoginContent() {
           </button>
 
           {/* Local Dev / Preview Bypass */}
-          {process.env.NODE_ENV === 'development' && (
+          {(process.env.NODE_ENV === 'development' || process.env.NEXT_PUBLIC_DEMO_MODE === 'true') && (
             <button
               id="btn-dev-student-bypass"
               type="button"
               onClick={handleDevBypass}
               className="mt-3 w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#a8e27c] hover:bg-[#bce998] text-[#0b1f4b] border-2 border-[#061431] font-pixel-hud text-[10px] pixel-shadow cursor-pointer"
             >
-              Preview Student Home (Dev) →
+              Preview Student Home →
             </button>
           )}
 
           <div className="mt-6 pt-4 border-t border-[#2b4c8a]/70 flex items-center justify-between font-pixel-hud text-[8px] text-[#a7b6d6]">
             <span>2-Tier RBAC + RLS</span>
             <span>ADYPU · PUNE</span>
+          </div>
           </div>
         </div>
       </div>
